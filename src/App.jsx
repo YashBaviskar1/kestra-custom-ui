@@ -12,18 +12,14 @@ const App = () => {
 
   const [blocks, setBlocks] = useState([]);
 
-  const handleAddBlock = () => {
-    const newBlock = {
-      id: `block-${blocks.length + 1}`,
-      type: 'task',
-    };
+  // Let Pallate tell us what block to add
+  const handleAddBlock = (newBlock) => {
     setBlocks((prev) => [...prev, newBlock]);
   };
 
   const handleDeleteBlock = () => {
     setBlocks((prev) => prev.slice(0, -1));
-  }
-  
+  };
 
   return (
     <div className="h-screen flex flex-col">

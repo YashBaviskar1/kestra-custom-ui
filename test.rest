@@ -22,5 +22,11 @@ Content-Type: application/json
 GET http://localhost:8081/api/v1/plugins/groups/subgroups
 Authorization: Basic eWFzaGJhdjI0QGdtYWlsLmNvbToxeWFzaDJyYWpARHN3
 Content-Type: application/json
+###
+
+GET http://localhost:8081/api/v1/plugins/io.kestra.plugin.core.log.Log
+Authorization: Basic eWFzaGJhdjI0QGdtYWlsLmNvbToxeWFzaDJyYWpARHN3
+Content-Type: application/json
+
 
 
