@@ -1,28 +1,41 @@
 // Pallate.jsx
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const Pallate = ({ onAdd, onDelete }) => {
-  const plugins = [
-    {
-      label: "Log Task",
-      type: "io.kestra.plugin.core.log.Log",
-      defaults: { message: "Hello from Kestra!", level: "INFO" },
-    },
-    {
-      label: "Gmail Send",
-      type: "io.kestra.plugin.gmail.Send",
-      defaults: { to: "test@example.com", subject: "Hello", body: "Message body" },
-    },
-    {
-      label: "BigQuery Query",
-      type: "io.kestra.plugin.gcp.bigquery.Query",
-      defaults: { sql: "SELECT 1" },
-    },
-  ];
+  const [plugins, setPlugins] = useState([]);
+
+  // Fetch plugin list from Kestra API
+  useEffect(() => {
+    const fetchPlugins = async () => {
+      try {
+        const res = await fetch("/api/v1/plugins"); // adjust API URL if needed
+        const data = await res.json();
+
+        // Flatten out all task plugins
+        const taskPlugins = data.flatMap((plugin) =>
+          plugin.tasks.map((task) => ({
+            label: task.cls.split(".").slice(-1)[0], // last part of class name as label
+            type: task.cls,
+            defaults: {}, // optional: can prefill based on schema if you want
+          }))
+        );
+
+        setPlugins(taskPlugins);
+      } catch (err) {
+        console.error("Failed to fetch plugins:", err);
+      }
+    };
+
+    fetchPlugins();
+  }, []);
 
   return (
     <div className="p-4 bg-gray-50 border-r w-56">
       <h2 className="text-lg font-semibold mb-4">Palette</h2>
+
+      {plugins.length === 0 && (
+        <p className="text-gray-500 text-sm">Loading plugins...</p>
+      )}
 
       {plugins.map((plugin) => (
         <button
